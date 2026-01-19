@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Entreno o no?</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; padding:20px; }
+    .card { max-width:400px; margin:auto; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    h1 { text-align:center; }
+    label { display:block; margin-top:15px; }
+    select { width:100%; padding:8px; margin-top:5px; }
+    button { margin-top:20px; width:100%; padding:12px; font-size:16px; border:none; border-radius:8px; background:#007bff; color:white; cursor:pointer; }
+    .result { margin-top:20px; padding:15px; text-align:center; font-size:18px; border-radius:8px; }
+    .green { background:#c8f7c5; }
+    .yellow { background:#fff3b0; }
+    .red { background:#f7c5c5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚴 ¿Entreno hoy?</h1>
+
+    <label>Dormí…
+      <select id="sueno">
+        <option value="0">Mal</option>
+        <option value="1">Normal</option>
+        <option value="2">Bien</option>
+      </select>
+    </label>
+
+    <label>Piernas…
+      <select id="piernas">
+        <option value="0">Muy cargadas</option>
+        <option value="1">Normales</option>
+        <option value="2">Frescas</option>
+      </select>
+    </label>
+
+    <label>Cómo me siento…
+      <select id="sensacion">
+        <option value="0">Mal</option>
+        <option value="1">Normal</option>
+        <option value="2">Bien</option>
+      </select>
+    </label>
+
+    <button onclick="calcular()">Ver recomendación</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const s = parseInt(document.getElementById('sueno').value);
+      const p = parseInt(document.getElementById('piernas').value);
+      const se = parseInt(document.getElementById('sensacion').value);
+      const total = s + p + se;
+      const res = document.getElementById('resultado');
+
+      if (total >= 5) {
+        res.className = 'result green';
+        res.innerHTML = '🟢 <strong>DALE FUERTE</strong><br>Entreno intenso permitido';
+      } else if (total >= 3) {
+        res.className = 'result yellow';
+        res.innerHTML = '🟡 <strong>SUAVE</strong><br>Rodar tranquilo';
+      } else {
+        res.className = 'result red';
+        res.innerHTML = '🔴 <strong>DESCANSO</strong><br>Hoy no fuerces';
+      }
+    }
+  </script>
+</body>
+</html>
